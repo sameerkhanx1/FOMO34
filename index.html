@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOMO RETURN</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- AUTH -->
+<div class="auth-container" id="authContainer">
+  <h1>FOMO RETURN</h1>
+  <div class="auth-toggle">
+    <button id="showLogin" class="btn btn-light-red">Login</button>
+    <button id="showSignup" class="btn btn-red">Sign Up</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="auth-form" id="loginForm">
+    <input id="loginEmail" placeholder="Email">
+    <input id="loginPassword" type="password" placeholder="Password">
+    <button class="btn btn-red" onclick="login()">Login</button>
+  </div>
+
+  <!-- SIGNUP -->
+  <div class="auth-form hidden" id="signupForm">
+    <input id="signupEmail" placeholder="Email">
+    <input id="signupPassword" type="password" placeholder="Password">
+    <button class="btn btn-red" onclick="signup()">Create Account</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard hidden" id="dashboard">
+  <header>
+    <h1>FOMO RETURN</h1>
+    <div class="user-panel">
+      <img id="avatar" src="avatar.png" class="avatar" onclick="toggleMenu()">
+      <div id="menu" class="menu hidden">
+        <p>Referral Link: <span id="referral"></span> <button onclick="copyReferral()">Copy</button></p>
+        <button onclick="logout()">Logout</button>
+      </div>
+      <span class="balance">Balance: <span id="balance">0</span> PKR</span>
+      <button class="btn btn-red" onclick="openWithdraw()">Withdraw</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>Investment Plans</h2>
+
+    <div class="plans" id="plansContainer">
+      <div class="plan">
+        <h3>Basic</h3>
+        <p>Deposit: 500 PKR</p>
+        <p>Daily Return: 120 PKR</p>
+        <button class="btn btn-red" onclick="choosePlan(500)">Choose Plan</button>
+      </div>
+
+      <div class="plan">
+        <h3>Standard</h3>
+        <p>Deposit: 850 PKR</p>
+        <p>Daily Return: 250 PKR</p>
+        <button class="btn btn-red" onclick="choosePlan(850)">Choose Plan</button>
+      </div>
+
+      <div class="plan">
+        <h3>Advanced</h3>
+        <p>Deposit: 1000 PKR</p>
+        <p>Daily Return: 640 PKR</p>
+        <button class="btn btn-red" onclick="choosePlan(1000)">Choose Plan</button>
+      </div>
+
+      <div class="plan">
+        <h3>Premium</h3>
+        <p>Deposit: 2000 PKR</p>
+        <p>Daily Return: 950 PKR</p>
+        <button class="btn btn-red" onclick="choosePlan(2000)">Choose Plan</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>💡 Motivation</h3>
+        <p>“The rich don’t work for money. They make money work for them.”</p>
+      </div>
+      <div class="card">
+        <h3>📊 Our Work</h3>
+        <p>We use smart trading strategies, risk management, and experience to grow capital and share profits fairly.</p>
+      </div>
+      <div class="card">
+        <h3>🧑‍💻 24/7 Support</h3>
+        <p>Contact us anytime via WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/+923401875853" class="support" target="_blank">WhatsApp Support</a>
+</div>
+
+<!-- Deposit Modal -->
+<div class="modal hidden" id="planModal">
+  <div class="modal-box">
+    <h2>Deposit Information</h2>
+    <img src="Easypaisa-logo.png">
+    <p><b>Account Name:</b> KAMI</p>
+    <p><b>Account Number:</b> 0340 1875853</p>
+    <button class="btn btn-red" onclick="confirmDeposit()">I Have Paid (Demo)</button>
+    <button class="btn" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<!-- Withdraw Modal -->
+<div class="modal hidden" id="withdrawModal">
+  <div class="modal-box">
+    <h2>Withdraw</h2>
+    <p id="withdrawNote" style="color:red;"></p>
+    <input type="number" id="withdrawAmount" placeholder="Enter Amount" oninput="checkWithdraw()">
+    <select id="withdrawOption">
+      <option value="easypaisa">Easypaisa</option>
+      <option value="jazzcash">Jazzcash</option>
+    </select>
+    <button class="btn btn-red" id="withdrawBtn" onclick="submitWithdraw()">Submit Withdraw</button>
+    <button class="btn" onclick="closeWithdraw()">Close</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
